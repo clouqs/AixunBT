@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+
+# AiXun firmware is copyrighted: never commit it
+*.bin
