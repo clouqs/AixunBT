@@ -91,3 +91,7 @@ Each statement in the documents says which case it falls into.
 - [AiXun Updates](https://aixun-updates.github.io/) archives AiXun's firmware and changelogs.
 
 This is an independent project for interoperability, not affiliated with or endorsed by AiXun. Product names belong to their owners. No AiXun firmware or code is included. Use it at your own risk.
+
+## License
+
+[MIT](LICENSE). It covers the documents and the client in this repository, not AiXun's firmware.
