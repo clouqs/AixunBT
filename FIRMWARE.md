@@ -74,7 +74,9 @@ The `5F` record of the station link is not handled in the T420DS image. It is pr
 
 ## Stored settings of the ES02
 
-One flash sector at `0x7C000`, 0xDC bytes up to 1.02 and 0xE8 in 1.05. The layout below is that of 1.02. The firmware compares it with the copy in RAM every 100 ms (every second in 1.06) and rewrites the sector when anything differs.
+One flash sector at `0x7C000`, 0xDC bytes up to 1.02 and 0xE8 in 1.05. The layout below is that of 1.02. The firmware compares it with the copy in RAM every 100 ms (every second in 1.06) and, when anything differs, erases and rewrites the sector.
+
+The filter timer is copied into this structure once a minute, so the sector is erased once a minute for as long as the timer runs. Flash of this kind typically lasts about 100 000 erase cycles, which would be some 70 days of uninterrupted running. That is an estimate: the flash was not identified.
 
 | Offset | Content |
 |---:|---|
@@ -83,7 +85,7 @@ One flash sector at `0x7C000`, 0xDC bytes up to 1.02 and 0xE8 in 1.05. The layou
 | 0x0A | brightness, 0–400 |
 | 0x0C | light mode |
 | 0x0E | front panel enabled |
-| 0x10, 0x11, 0x12 | filter timer: seconds, minutes, hours (16 bits) |
+| 0x10, 0x11, 0x12 | filter timer: seconds, minutes, hours (16 bits). At 0x12, 0x13, 0x14 in 1.05 and 1.06 |
 | 0x14, 0x15 | fan output, light output |
 | 0x16 | power, forced to 0 at start-up |
 | 0x17 | number of stored client names |

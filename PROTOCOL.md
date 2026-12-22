@@ -185,6 +185,7 @@ The extractor then acts as a relay. `35`, `36`, `37`, `3C`, `3E`, `40` and the t
 - **On with speed 0 is a valid state**: powered, no airflow. After switching on, check offset 7. (live)
 - **Do not stream commands.** Every change of speed, light, brightness or power is saved by erasing and rewriting one flash sector. (code)
 - **The filter timer** also runs in standby up to 1.04, so its "1000 h" are hours of power supply, not of extraction (live on 1.01/1.02, code on the others). From 1.05 it only runs with the fan enabled. (code)
+- **Cut the power when the unit is not in use.** While the filter timer runs, it is saved once a minute, by erasing and rewriting that same flash sector. Up to 1.04 this goes on in standby too. (code)
 
 ## 8. Complete example
 
